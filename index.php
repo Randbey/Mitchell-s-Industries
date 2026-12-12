@@ -1,45 +1,12 @@
-<!DOCTYPE html>
-<html <?php language_attributes(); ?>>
-<head>
-  <meta charset="<?php bloginfo( 'charset' ); ?>">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Mitchell's Industries</title>
-  <meta name="description" content="The Mitchell's Industries builds business tools for chat, compliance, inventory, and customer relationships.">
-
-  <!-- Fonts: Fraunces (headings) and Public Sans (body text) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Public+Sans:wght@400;600&display=swap">
-
-  <!-- The theme's style.css -->
-  <link rel="stylesheet" href="<?php echo esc_url( get_stylesheet_uri() ); ?>">
-
-  <?php wp_head(); ?>
-</head>
-
-<body <?php body_class(); ?>>
-<?php wp_body_open(); ?>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-<!-- ========== HEADER ========== -->
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="/">The Mitchell's Industries</a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="#companies">Companies</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
+<?php get_header(); ?>
 
 <main id="main">
 
   <!-- ========== HERO ========== -->
   <section class="hero">
     <div class="container">
-      <h1>Business tools, built under one name.</h1>
-      <p class="hero-lead">The Mitchell's Industries builds and runs the software that keeps a business in order: customer chat, compliance, inventory, and customer relationships. Each company is listed below.</p>
+      <h1>Software for work. Games for the rest of it.</h1>
+      <p class="hero-lead">The Mitchell's Industries builds and runs the software that keeps a business in order: customer chat, compliance, inventory, and customer relationships. We also make <a href="<?php echo esc_url( home_url( '/games/' ) ); ?>">games</a> that put you in charge of a salon or a football team.</p>
     </div>
   </section>
 
@@ -112,18 +79,4 @@
 
 </main>
 
-<!-- ========== FOOTER ========== -->
-<footer class="site-footer" id="contact">
-  <div class="container">
-    <p>&copy; <?php echo esc_html( date( 'Y' ) ); ?> The Mitchell's Industries. All rights reserved.</p>
-    <p>
-      <a href="mailto:info@mitchellsqa.com">info@mitchellsqa.com</a>
-      &nbsp;&nbsp;
-      <a href="tel:+15108426705">510.842.6705</a>
-    </p>
-  </div>
-</footer>
-
-<?php wp_footer(); ?>
-</body>
-</html>
+<?php get_footer(); ?>

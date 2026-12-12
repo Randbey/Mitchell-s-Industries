@@ -2,7 +2,7 @@
 Theme Name: Mitchell's Industries
 Author: Randall Mitchell
 Description: Hub site for The Mitchell's Industries and its companies.
-Version: 1.1
+Version: 1.2
 */
 
 /* ==========================================================
@@ -97,6 +97,12 @@ a { color: inherit; }
   transition: color 0.2s ease;
 }
 .site-nav a:hover { color: var(--silver-bright); }
+.site-nav a[aria-current="page"] {
+  color: var(--silver-bright);
+  text-decoration: underline;
+  text-decoration-color: var(--walnut-light);
+  text-underline-offset: 6px;
+}
 
 /* ==========================================================
    4. HERO (the introduction at the top)
@@ -106,7 +112,7 @@ a { color: inherit; }
 }
 
 .hero h1 {
-  max-width: 14ch;
+  max-width: 16ch;
   margin: 0 0 1.5rem;
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 6vw, 4.75rem);
@@ -120,6 +126,12 @@ a { color: inherit; }
   margin: 0;
   color: var(--silver);
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+.hero-lead a {
+  color: var(--silver-bright);
+  text-decoration-color: var(--walnut-light);
+  text-underline-offset: 3px;
 }
 
 /* ==========================================================
@@ -241,6 +253,169 @@ a { color: inherit; }
 .card:focus-visible .card-domain { color: var(--silver-bright); }
 
 /* ==========================================================
+   5b. GAMES PAGE (the two TV screens)
+   Each screen sits dim until hovered, then "powers on".
+   ========================================================== */
+.games { padding-bottom: clamp(4rem, 8vw, 6rem); }
+
+.tv-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.tv {
+  --glow: rgba(232, 168, 124, 0.45);
+  display: block;
+  text-decoration: none;
+}
+.tv--headcoach { --glow: rgba(232, 193, 90, 0.4); }
+
+/* The bezel around the screen */
+.tv-frame {
+  position: relative;
+  padding: 12px 12px 22px;
+  background: linear-gradient(180deg, #0e0e10, #050506);
+  border: 1px solid rgba(201, 204, 209, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.35s ease;
+}
+
+/* Power light on the bottom edge of the bezel */
+.tv-frame::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--walnut);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.tv-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+}
+
+.tv-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.5) saturate(0.6);
+  transition: filter 0.35s ease, transform 0.6s ease;
+}
+.tv-art-title { font-family: var(--font-display); font-weight: 500; }
+.tv-art-sub { font-family: var(--font-body); font-weight: 600; }
+
+/* Faint scan lines and glass glare over the picture */
+.tv-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 38%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px);
+}
+
+.tv-play {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  z-index: 1;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--silver-bright);
+  color: var(--charcoal);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* The stand under the TV */
+.tv-stand {
+  position: relative;
+  width: 18%;
+  height: 16px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #26272a, #141416);
+}
+.tv-stand::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 260%;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 0 0 6px 6px;
+  background: #2a2b2e;
+}
+
+.tv-info { padding-top: 1.75rem; }
+.tv-name {
+  margin: 0.35rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+.tv-desc { margin: 0 0 0.75rem; color: var(--silver); }
+.tv-domain {
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+/* Powered on: hover with a mouse, or tab to it with a keyboard */
+.tv:hover .tv-frame,
+.tv:focus-visible .tv-frame {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 60px var(--glow);
+}
+.tv:hover .tv-frame::after,
+.tv:focus-visible .tv-frame::after {
+  background: #7ee08a;
+  box-shadow: 0 0 8px #7ee08a;
+}
+.tv:hover .tv-art,
+.tv:focus-visible .tv-art {
+  filter: brightness(1) saturate(1);
+  transform: scale(1.03);
+}
+.tv:hover .tv-play,
+.tv:focus-visible .tv-play {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.tv:hover .tv-domain,
+.tv:focus-visible .tv-domain { color: var(--silver-bright); }
+
+/* Phones and tablets have no hover, so the screens stay on */
+@media (hover: none) {
+  .tv-art { filter: none; }
+  .tv-play { opacity: 1; transform: translate(-50%, 0); }
+  .tv-frame::after { background: #7ee08a; }
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================
    6. FOOTER
    ========================================================== */
 .site-footer {
@@ -273,6 +448,7 @@ a { color: inherit; }
   .card,
   .card:nth-child(-n+2) { grid-column: span 1; min-height: 340px; }
   .card:last-child { grid-column: span 2; }
+  .tv-row { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
@@ -281,6 +457,7 @@ a { color: inherit; }
   .card:nth-child(-n+2),
   .card:last-child { grid-column: auto; min-height: 300px; }
   .site-nav { gap: 1.25rem; }
+  .tv-play { bottom: 5%; padding: 0.4rem 1rem; font-size: 0.9rem; }
 }
 
 /* ==========================================================
@@ -293,5 +470,7 @@ a { color: inherit; }
   .card:hover,
   .card:focus-visible,
   .card:hover img,
-  .card:focus-visible img { transform: none; }
+  .card:focus-visible img,
+  .tv:hover .tv-art,
+  .tv:focus-visible .tv-art { transform: none; }
 }
